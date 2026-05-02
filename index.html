@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mahadeva Prasad P V | Cinematic Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0c10;
+      font-family: 'Inter', sans-serif;
+      color: #eef2ff;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #14161c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #5f7ef2;
+      border-radius: 10px;
+    }
+
+    .glass-card {
+      background: rgba(18, 22, 30, 0.65);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      border: 1px solid rgba(95, 126, 242, 0.2);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+      transition: all 0.3s ease;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 50%, rgba(45,70,185,0.25), transparent 70%),
+                  radial-gradient(circle at 80% 80%, rgba(0,255,200,0.1), transparent 70%),
+                  radial-gradient(circle at 40% 20%, rgba(95,126,242,0.15), transparent 60%);
+      z-index: -2;
+      animation: slowDrift 20s ease infinite;
+    }
+    @keyframes slowDrift {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.05) translate(2%, 1%); }
+      100% { transform: scale(1) translate(0, 0); }
+    }
+    .hero-content {
+      text-align: center;
+      z-index: 2;
+      padding: 2rem;
+    }
+    .glow-text {
+      font-size: 4.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFFFFF 0%, #A5BBFF 40%, #5F7EF2 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle-glow {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #a0abdf;
+      letter-spacing: 0.5px;
+      margin-top: 0.5rem;
+    }
+    .typewriter-container {
+      min-height: 4rem;
+      margin: 1rem 0;
+    }
+    .typewriter {
+      font-size: 1.7rem;
+      font-weight: 500;
+      color: #cbd5ff;
+      display: inline-block;
+    }
+    .static-tagline {
+      font-size: 1.2rem;
+      color: #7e8bcc;
+      margin-top: 0.5rem;
+      letter-spacing: 0.3px;
+    }
+    .cta-btn {
+      display: inline-flex;
+      gap: 12px;
+      margin-top: 2rem;
+      padding: 0.9rem 2.2rem;
+      background: rgba(95, 126, 242, 0.2);
+      border: 1px solid #5f7ef2;
+      border-radius: 60px;
+      font-weight: 600;
+      transition: 0.25s;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      text-decoration: none;
+      color: #eef2ff;
+    }
+    .cta-btn:hover {
+      background: #5f7ef2;
+      color: #0a0c10;
+      transform: scale(1.02);
+      box-shadow: 0 0 18px #5f7ef2;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 20px;
+      z-index: 1000;
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(10, 12, 16, 0.75);
+      backdrop-filter: blur(16px);
+      border-radius: 60px;
+      padding: 0.6rem 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border: 1px solid rgba(95,126,242,0.35);
+      transition: all 0.2s;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #eef2ff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #5f7ef2;
+      text-shadow: 0 0 6px #5f7ef2;
+    }
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: linear-gradient(90deg, #5f7ef2, #b3c6ff, #5f7ef2);
+      z-index: 2000;
+      transition: width 0.08s linear;
+      box-shadow: 0 0 6px #5f7ef2;
+    }
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #5f7ef2;
+      width: 48px;
+      height: 48px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: 0.2s;
+      z-index: 999;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      border: none;
+    }
+    .back-to-top.visible {
+      opacity: 1;
+    }
+
+    section {
+      padding: 5rem 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 2.5rem;
+      letter-spacing: -0.01em;
+      background: linear-gradient(120deg, #fff, #8a9eff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+    .skill-category {
+      flex: 1;
+      min-width: 220px;
+      transition: transform 0.2s;
+    }
+    .skill-category:hover {
+      transform: translateY(-5px);
+    }
+    .skill-item {
+      margin: 1rem 0;
+    }
+    .skill-name {
+      font-weight: 500;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .progress-bg {
+      background: #21242e;
+      border-radius: 20px;
+      height: 8px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #5f7ef2, #9caeff);
+      border-radius: 20px;
+      transition: width 1.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline-item {
+      margin-bottom: 2rem;
+      position: relative;
+      padding-left: 1.2rem;
+      border-left: 2px solid #5f7ef2;
+      transition: transform 0.2s;
+    }
+    .timeline-item:hover {
+      transform: translateX(6px);
+    }
+    .timeline-date {
+      font-size: 0.85rem;
+      color: #8f9eff;
+      font-weight: 600;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .project-card {
+      padding: 1.5rem;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: #5f7ef2;
+      box-shadow: 0 25px 35px -12px rgba(0,0,0,0.5);
+      background: rgba(30, 34, 48, 0.8);
+    }
+    .project-icon {
+      font-size: 2rem;
+      color: #5f7ef2;
+      margin-bottom: 1rem;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(10px);
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+    .modal-content {
+      max-width: 500px;
+      background: #14181f;
+      border-radius: 2rem;
+      padding: 2rem;
+      border: 1px solid #5f7ef2;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+    .contact-form input, .contact-form textarea {
+      background: #0f1219;
+      border: 1px solid #2d3343;
+      border-radius: 1.5rem;
+      padding: 0.9rem 1.2rem;
+      color: white;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      outline: none;
+      border-color: #5f7ef2;
+      box-shadow: 0 0 8px rgba(95,126,242,0.4);
+    }
+    .contact-form button {
+      background: #5f7ef2;
+      border: none; 
+      padding: 0.9rem;
+      border-radius: 2rem;
+      font-weight: bold;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .contact-form button:hover {
+      background: #4c6ad6;
+      transform: scale(0.98);
+    }
+    .social-links {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .social-links a {
+      color: #b9c3f0;
+      font-size: 1.8rem;
+      transition: 0.2s;
+    }
+    .social-links a:hover {
+      color: #5f7ef2;
+      transform: translateY(-3px);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(95,126,242,0.2);
+    }
+
+    @media (max-width: 760px) {
+      .glow-text { font-size: 2.5rem; }
+      .typewriter { font-size: 1.2rem; }
+      .navbar { flex-direction: column; gap: 0.8rem; }
+      .nav-links { gap: 1rem; justify-content: center; }
+      .section-title { font-size: 2rem; }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<div class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></div>
+
+<nav class="navbar" id="navbar">
+  <div style="font-weight:700; letter-spacing:-0.5px;">MAHADEVA PRASAD P V</div>
+  <div class="nav-links">
+    <a href="#home" class="nav-link active">Home</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#skills" class="nav-link">Skills</a>
+    <a href="#experience" class="nav-link">Experience</a>
+    <a href="#projects" class="nav-link">Projects</a>
+    <a href="#education" class="nav-link">Education</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+</nav>
+
+<section id="home" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="reveal">
+      <h1 class="glow-text">Mahadeva Prasad P V</h1>
+      <div class="subtitle-glow">Aspiring Computer Scientist</div>
+      <div class="typewriter-container">
+        <div class="typewriter" id="typewriter"></div>
+      </div>
+      <div class="static-tagline">
+        <i class="fas fa-code"> Problem Solver & Logic Architect</i>
+      </div>
+      <a class="cta-btn" href="#contact"><i class="fas fa-paper-plane"></i> Connect with me</a>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section id="about">
+    <div class="reveal">
+      <h2 class="section-title"><i class="fas fa-user-astronaut" style="margin-right: 12px;"></i> About</h2>
+      <div class="glass-card" style="padding: 2rem;">
+        <p style="font-size:1.1rem; line-height:1.5;">Aspiring Computer Science enthusiast passionate about continuous learning, problem-solving, and logic building. Utilizing knowledge of programming, data structures, algorithms, and web technologies to build effective solutions. Peer Tutor in Java, committed to mentoring and collaborative growth.</p>
+        <div style="margin-top:1rem; display:flex; gap: 12px; flex-wrap:wrap;">
+          <span><i class="fas fa-envelope"></i> mprasad.pv@gmail.com</span>
+          <span><i class="fas fa-phone-alt"></i> +91 6361163596</span>
+          <span><i class="fab fa-linkedin"></i>https://linkedin.com/in/mahadeva-prasad-p-v-3aba0a389</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="reveal">
+      <h2 class="section-title"><i class="fas fa-code"></i> Technical Arsenal</h2>
+      <div class="skills-grid">
+        <div class="skill-category glass-card" style="padding:1.5rem;">
+          <h3><i class="fas fa-language"></i> Languages</h3>
+          <div class="skill-item"><div class="skill-name">Python <span>90%</span></div><div class="progress-bg"><div class="progress-fill" data-width="90"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Java <span>88%</span></div><div class="progress-bg"><div class="progress-fill" data-width="88"></div></div></div>
+          <div class="skill-item"><div class="skill-name">JavaScript <span>85%</span></div><div class="progress-bg"><div class="progress-fill" data-width="85"></div></div></div>
+        </div>
+        <div class="skill-category glass-card" style="padding:1.5rem;">
+          <h3><i class="fas fa-database"></i> Frameworks & DB</h3>
+          <div class="skill-item"><div class="skill-name">MERN <span>80%</span></div><div class="progress-bg"><div class="progress-fill" data-width="80"></div></div></div>
+          <div class="skill-item"><div class="skill-name">JSP/Servlets <span>82%</span></div><div class="progress-bg"><div class="progress-fill" data-width="82"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Oracle SQL / MongoDB <span>85%</span></div><div class="progress-bg"><div class="progress-fill" data-width="85"></div></div></div>
+        </div>
+        <div class="skill-category glass-card" style="padding:1.5rem;">
+          <h3><i class="fas fa-cloud"></i> Tools & Cloud</h3>
+          <div class="skill-item"><div class="skill-name">Power BI <span>78%</span></div><div class="progress-bg"><div class="progress-fill" data-width="78"></div></div></div>
+          <div class="skill-item"><div class="skill-name">AWS / Git <span>80%</span></div><div class="progress-bg"><div class="progress-fill" data-width="80"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Machine Learning <span>70%</span></div><div class="progress-bg"><div class="progress-fill" data-width="70"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="reveal">
+      <h2 class="section-title"><i class="fas fa-briefcase"></i> Journey & Experience</h2>
+      <div class="glass-card" style="padding: 2rem;">
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-date">Feb 2026 – May 2026</div><h3>Python with Data Science Intern</h3><p>Pyspiders, Mysore · Developed optimized Python code, SQL queries, and Power BI dashboards for data insights.</p></div>
+          <div class="timeline-item"><div class="timeline-date">Nov 2025 – Dec 2025</div><h3>Peer Tutor (Java)</h3><p>Guided students in OOP and Java fundamentals, conducted workshops on problem-solving.</p></div>
+          <div class="timeline-item"><div class="timeline-date">2024 – 2026</div><h3>Master of Computer Applications</h3><p>Vidyavardhaka College of Engineering · CGPA 7.9 · Advanced coursework in Cloud, Algorithms, Web Tech.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="reveal">
+      <h2 class="section-title"><i class="fas fa-rocket"></i>Projects</h2>
+      <div class="projects-grid" id="projectsContainer"></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="reveal">
+      <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Education</h2>
+      <div class="glass-card" style="padding: 1.8rem;">
+        <div class="timeline">
+          <div class="timeline-item"><span class="timeline-date">2024-2026</span><h4>MCA, Vidyavardhaka College of Engineering</h4><p>7.9 CGPA</p></div>
+          <div class="timeline-item"><span class="timeline-date">2021-2024</span><h4>BCA, JSS College of Arts, Commerce and Science</h4><p>7.75 CGPA</p></div>
+          <div class="timeline-item"><span class="timeline-date">2019-2021</span><h4>Pre-University, Genius PU College</h4><p>74.16%</p></div>
+          <div class="timeline-item"><span class="timeline-date">2018-2019</span><h4>SSLC, Shastry Public School</h4><p>79.68%</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="reveal">
+      <h2 class="section-title"><i class="fas fa-certificate"></i> Certifications</h2>
+      <div class="projects-grid" style="grid-template-columns: repeat(auto-fill,minmax(260px,1fr));">
+        <div class="glass-card" style="padding:1rem;"><i class="fab fa-ibm"></i> Object-Oriented Programming in Java (IBM - Coursera)</div>
+        <div class="glass-card" style="padding:1rem;"><i class="fas fa-cloud"></i> Cloud Computing (NPTEL)</div>
+        <div class="glass-card" style="padding:1rem;"><i class="fab fa-salesforce"></i> Salesforce Platform Developer 1 (ICT Academy)</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="reveal">
+      <h2 class="section-title"><i class="fas fa-paper-plane"></i> Contact Portal</h2>
+      <div class="glass-card" style="padding: 2rem; display: flex; flex-wrap: wrap; gap: 2rem;">
+        <div style="flex:1;">
+          <form class="contact-form" id="demoForm">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email address" required>
+            <textarea rows="3" placeholder="Your message..."></textarea>
+            <button type="submit"><i class="fas fa-paper-plane"></i> Send Message (Demo)</button>
+          </form>
+        </div>
+        <div style="flex:1;">
+          <h3>Connect directly</h3>
+          <div class="social-links">
+            <a href="https://linkedin.com/in/mahadeva-prasad-p-v-3aba0a389" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/mprasadpv" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="mailto:mprasad.pv@gmail.com"><i class="fas fa-envelope"></i></a>
+          </div>
+          <p style="margin-top:1rem;"><i class="fas fa-map-marker-alt"></i> Mysore, India</p>
+          <p><i class="fas fa-phone-alt"></i> +91 6361163596</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>© 2026 Mahadeva Prasad P V — Designed with cinematic precision | Glassmorphism & Neumorphism</p>
+</footer>
+
+<div id="projectModal" class="modal">
+  <div class="modal-content">
+    <span style="float:right; cursor:pointer;" id="closeModal"><i class="fas fa-times-circle fa-2x" style="color:#aaa;"></i></span>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc" style="margin-top:1rem;"></p>
+    <p id="modalTech" style="margin-top:0.8rem;"></p>
+  </div>
+</div>
+
+<script>
+  // Enhanced typing animation with meaningful titles
+  const texts = ["Aspiring CS Enthusiast", "Problem Solver & Logic Builder", "Full Stack Developer", "Innovator & Lifelong Learner"];
+  let index = 0, charIdx = 0;
+  const typeEl = document.getElementById("typewriter");
+  function typeEffect() {
+    if (charIdx < texts[index].length) {
+      typeEl.innerHTML += texts[index].charAt(charIdx);
+      charIdx++;
+      setTimeout(typeEffect, 95);
+    } else {
+      setTimeout(() => {
+        let removeInterval = setInterval(() => {
+          if (typeEl.innerHTML.length > 0) {
+            typeEl.innerHTML = typeEl.innerHTML.slice(0, -1);
+          } else {
+            clearInterval(removeInterval);
+            index = (index + 1) % texts.length;
+            charIdx = 0;
+            typeEffect();
+          }
+        }, 40);
+      }, 2000);
+    }
+  }
+  typeEffect();
+
+  const projectsData = [
+    { title: "Google Search Data Analysis", tech: "Python, Pytrends, Seaborn, Plotly, Matplotlib", desc: "Real-time search trends analysis, country-wise & time-series, comparative trend analysis for multiple technologies to identify patterns and popularity over time." },
+    { title: "Tailoring Management System", tech: "Java, JSP, Servlets, JDBC, MySQL, AWS EC2", desc: "Cloud-based web app managing customer orders, measurements, CRUD operations, deployed on Apache Tomcat with real-time accessibility." }
+  ];
+  const projectsContainer = document.getElementById("projectsContainer");
+  projectsData.forEach(proj => {
+    const card = document.createElement("div");
+    card.className = "project-card glass-card";
+    card.innerHTML = `<div class="project-icon"><i class="fas fa-code-branch"></i></div><h3>${proj.title}</h3><p style="margin:0.5rem 0; opacity:0.8;">${proj.tech.substring(0,70)}...</p><span style="font-size:0.8rem; color:#95a5ff;">Click for details →</span>`;
+    card.addEventListener("click", () => {
+      document.getElementById("modalTitle").innerText = proj.title;
+      document.getElementById("modalDesc").innerText = proj.desc;
+      document.getElementById("modalTech").innerHTML = `<strong>🛠️ Technologies:</strong> ${proj.tech}`;
+      document.getElementById("projectModal").style.display = "flex";
+    });
+    projectsContainer.appendChild(card);
+  });
+
+  const modal = document.getElementById("projectModal");
+  document.getElementById("closeModal").onclick = () => modal.style.display = "none";
+  window.onclick = (e) => { if(e.target === modal) modal.style.display = "none"; };
+
+  const reveals = document.querySelectorAll(".reveal");
+  const progressFillAll = document.querySelectorAll(".progress-fill");
+
+  function animateProgressIfVisible() {
+    progressFillAll.forEach(fill => {
+      const rect = fill.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 80 && rect.bottom > 0 && fill.style.width === "0%") {
+        const widthVal = fill.getAttribute("data-width");
+        fill.style.width = widthVal + "%";
+      }
+    });
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        animateProgressIfVisible();
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+
+  window.addEventListener("scroll", () => {
+    const winScroll = document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - window.innerHeight;
+    const scrolled = (winScroll / height) * 100;
+    const progressBar = document.getElementById("progressBar");
+    if (progressBar) progressBar.style.width = scrolled + "%";
+    
+    const backBtn = document.getElementById("backToTop");
+    if (winScroll > 500) backBtn.classList.add("visible"); else backBtn.classList.remove("visible");
+    
+    let current = "";
+    const sections = document.querySelectorAll("section");
+    sections.forEach(sec => {
+      const secTop = sec.offsetTop - 120;
+      if (winScroll >= secTop) current = sec.getAttribute("id");
+    });
+    document.querySelectorAll(".nav-link").forEach(link => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === `#${current}`) link.classList.add("active");
+    });
+  });
+  
+  document.getElementById("backToTop").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  setTimeout(() => { animateProgressIfVisible(); }, 400);
+  
+  document.getElementById("demoForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    alert("✨ Demo mode: Your message would be sent directly. Mahadeva will reach out soon.");
+    e.target.reset();
+  });
+  
+  document.querySelectorAll(".nav-link").forEach(anchor => {
+    anchor.addEventListener("click", function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute("href").substring(1);
+      const target = document.getElementById(targetId);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+</script>
+</body>
+</html>
